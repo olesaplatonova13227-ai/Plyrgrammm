@@ -1,3 +1,4 @@
+
 name: Import PlyrGram v44 archive
 
 on:
@@ -9,29 +10,52 @@ permissions:
 jobs:
   import:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract v44 project
+      - name: Extract PlyrGram v44
         shell: bash
         run: |
           set -euo pipefail
+
           ARCHIVE="PlyrGram_1_0_0_v44_http_put_fix.zip"
+
           test -s "$ARCHIVE"
+
           mkdir -p /tmp/plyrgram-v44
+
           unzip -q "$ARCHIVE" -d /tmp/plyrgram-v44
-          test -d /tmp/plyrgram-v44/PlyrGram_1_0_0
-          cp -a /tmp/plyrgram-v44/PlyrGram_1_0_0/. .
+
+          SOURCE="/tmp/plyrgram-v44/PlyrGram_1_0_0"
+
+          test -d "$SOURCE"
+
+          rsync -a \
+            --exclude='/.github/workflows/' \
+            "$SOURCE/" ./
+
+      - name: Verify imported project
+        run: |
+          test -d backend
+          test -d mobile
+          test -d scripts
+          test -f docker-compose.yml
+          echo "PlyrGram source files found."
 
       - name: Commit imported source
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add -A
+
           if git diff --cached --quiet; then
             echo "No changes to import."
             exit 0
           fi
+
           git commit -m "Import PlyrGram 1.0.0 v44 source"
+
           git push
