@@ -1,0 +1,17 @@
+
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+.pytest_cache/
+*.db-journal
+backend/.pytest_cache/
+
+# Uploaded user media is runtime data, never package it into source archives.
+backend/uploads/*
+!backend/uploads/.gitkeep

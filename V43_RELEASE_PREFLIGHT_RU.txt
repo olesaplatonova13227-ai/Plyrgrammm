@@ -1,0 +1,19 @@
+PLYRGRAM 1.0.0 — V43 RELEASE PREFLIGHT
+
+Локальные автоматические проверки:
+- Python pytest: 74 passed, 2 subtests passed.
+- Python compileall: passed.
+- Assets: 487/487 изображений связаны с кодом.
+- Dart module structure: 2 библиотеки + 16 part-модулей проверены структурно.
+
+Открытые релизные ворота:
+- Flutter analyze/test: не запускались (Flutter SDK отсутствует в рабочей среде).
+- Android Release APK: не собран; нужен успешный GitHub Actions workflow.
+- Два физических Android-устройства и два аккаунта: не проверены.
+- Production VPS/domain/HTTPS/PostgreSQL/Redis/backup restore: не развёрнуты/не подтверждены.
+- Firebase Push: фактическая доставка не подтверждена.
+- E2E: клиентская криптография и проверка ключей не завершены.
+- ShuzaGram visual/behavior parity: требуется прямое тестирование по APK-образцу; точное совпадение пока не подтверждено.
+
+Звонки исключены из 1.0.0 по решению владельца; голосовые сообщения остаются.
+ИТОГ: проект прошёл локальные backend/resource проверки, но публичный релиз пока НЕ готов.

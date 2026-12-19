@@ -1,0 +1,28 @@
+{
+  "tested_at_utc": "FILL_AFTER_REAL_DEVICE_TEST",
+  "app_version": "1.0.0+100",
+  "devices": [
+    {
+      "label": "Android device A",
+      "android_version": "FILL",
+      "passed": false,
+      "checks": []
+    },
+    {
+      "label": "Android device B",
+      "android_version": "FILL",
+      "passed": false,
+      "checks": []
+    }
+  ],
+  "scenarios": [
+    "registration",
+    "login",
+    "direct_message_both_directions",
+    "websocket_reconnect",
+    "photo_video_voice",
+    "channel_comments",
+    "story_archive",
+    "push_notification"
+  ]
+}

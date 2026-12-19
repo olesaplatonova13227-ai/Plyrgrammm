@@ -1,0 +1,28 @@
+PLYRGRAM 1.0.0 — V44 RELEASE PREFLIGHT
+Дата: 2026-12-20
+
+Изменение v44:
+- Исправлена обработка HTTP PUT в Flutter API client.
+- Сохранение /stickers/preferences теперь отправляет PUT, а не GET.
+- Неизвестные HTTP-методы отклоняются явно.
+
+Проверки:
+- Backend pytest: 77 passed, 2 subtests passed.
+- Python compileall backend/bot/scripts: passed.
+- Android preparation + Dart layout + API HTTP contract: 8 passed.
+- Assets: 487/487 изображений связаны с кодом.
+- Dart structure: 2 библиотеки + 16 part-модулей.
+
+Открытые релизные ворота:
+- Flutter analyze/test не запускались: Flutter SDK отсутствует в среде.
+- Android Release APK не собран.
+- Два реальных Android-устройства и два аккаунта не проверены.
+- Production VPS/domain/HTTPS/PostgreSQL/Redis/backup restore не развёрнуты/не подтверждены.
+- Firebase push delivery не подтверждена реальным уведомлением.
+- Клиентская E2E-криптография и проверка ключей не завершены.
+- ShuzaGram visual/behavior parity не подтверждён прямым тестом.
+
+Звонки исключены из 1.0.0; голосовые сообщения остаются.
+Plyr Stars — тестовые баллы; коллекционные предметы не являются blockchain NFT.
+
+ИТОГ: v44 — проверенный pre-release архив, НЕ готовый публичный релиз и НЕ APK.

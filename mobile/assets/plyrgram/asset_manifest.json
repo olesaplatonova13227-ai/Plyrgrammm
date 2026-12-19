@@ -1,0 +1,15 @@
+{
+  "project": "PlyrGram",
+  "counts": {
+    "gifts": 51,
+    "stickers": 80,
+    "wallpapers": 20,
+    "illustrations": 8,
+    "avatars": 20,
+    "emoji": 246,
+    "icons": 32,
+    "collectible_patterns": 30
+  },
+  "total_images": 487,
+  "note": "Original PlyrGram artwork. Emoji catalogue expanded with Noto Color Emoji raster glyphs; see docs/NOTO_EMOJI_ATTRIBUTION.txt."
+}
