@@ -1,5 +1,5 @@
 
-name: Import PlyrGram v44 archive
+name: Import PlyrGram v45 archive
 
 on:
   workflow_dispatch:
@@ -15,34 +15,36 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract PlyrGram v44
+      - name: Extract PlyrGram v45
         shell: bash
         run: |
           set -euo pipefail
 
-          ARCHIVE="PlyrGram_1_0_0_v44_http_put_fix.zip"
+          ARCHIVE="PlyrGram_1_0_0_v45_ci_fixes.zip"
 
           test -s "$ARCHIVE"
 
-          mkdir -p /tmp/plyrgram-v44
+          mkdir -p /tmp/plyrgram-v45
 
-          unzip -q "$ARCHIVE" -d /tmp/plyrgram-v44
+          unzip -q "$ARCHIVE" -d /tmp/plyrgram-v45
 
-          SOURCE="/tmp/plyrgram-v44/PlyrGram_1_0_0"
+          SOURCE="/tmp/plyrgram-v45/PlyrGram_1_0_0"
 
           test -d "$SOURCE"
+          test -d "$SOURCE/backend"
+          test -d "$SOURCE/mobile"
+          test -d "$SOURCE/scripts"
 
           rsync -a \
             --exclude='/.github/workflows/' \
             "$SOURCE/" ./
 
-      - name: Verify imported project
+      - name: Verify project
         run: |
-          test -d backend
-          test -d mobile
-          test -d scripts
-          test -f docker-compose.yml
-          echo "PlyrGram source files found."
+          test -f mobile/pubspec.yaml
+          test -f scripts/prepare_android.py
+          test -f scripts/validate_assets.py
+          echo "PlyrGram v45 source verified."
 
       - name: Commit imported source
         run: |
@@ -56,6 +58,5 @@ jobs:
             exit 0
           fi
 
-          git commit -m "Import PlyrGram 1.0.0 v44 source"
-
+          git commit -m "Import PlyrGram 1.0.0 v45"
           git push
