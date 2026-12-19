@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:video_player/video_player.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'online/online_hub_page.dart' show OnlineHubPage, PlyrgramApi, ProfileAvatar;
+import 'online/online_hub_page.dart' show OnlineHubPage, OnlineChatPage, PlyrgramApi, ProfileAvatar;
 import 'gifts/gift_artwork.dart';
 import 'push_notifications.dart';
 import 'emoji_catalog.dart';

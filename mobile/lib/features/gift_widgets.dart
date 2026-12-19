@@ -350,7 +350,6 @@ class NftGiftArtwork extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(size * .22),
         child: Stack(alignment: Alignment.center, children: [
-          Positioned.fill(child: CustomPaint(painter: _NftPatternPainter(patternIndex))),
           Positioned.fill(child: Image.asset(
             'assets/plyrgram/collectible_patterns/pattern_${((patternIndex % 30) + 1).toString().padLeft(2, '0')}.png',
             fit: BoxFit.cover,
@@ -360,6 +359,109 @@ class NftGiftArtwork extends StatelessWidget {
             child: Icon(Icons.auto_awesome, color: Colors.white.withValues(alpha: .72), size: size * .13)),
           PlyrGiftArt(emoji: emoji, assetPath: artworkAsset, size: size * .76),
         ]),
+      ),
+    );
+  }
+}
+
+
+class NftCustomizationPage extends StatefulWidget {
+  final OwnedPlyrGift owned;
+
+  const NftCustomizationPage({super.key, required this.owned});
+
+  @override
+  State<NftCustomizationPage> createState() => _NftCustomizationPageState();
+}
+
+class _NftCustomizationPageState extends State<NftCustomizationPage> {
+  late int _backgroundIndex;
+  late int _patternIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _backgroundIndex = widget.owned.backgroundIndex % nftBackgrounds.length;
+    _patternIndex = widget.owned.patternIndex % nftPatternNames.length;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gift = widget.owned.gift;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Оформление подарка')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Center(
+            child: NftGiftArtwork(
+              emoji: gift.emoji,
+              artworkAsset: gift.artworkAsset,
+              rarity: gift.rarity,
+              size: 190,
+              backgroundIndex: _backgroundIndex,
+              patternIndex: _patternIndex,
+            ),
+          ),
+          const SizedBox(height: 22),
+          const Text('Фон', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 10),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: nftBackgrounds.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 4,
+              crossAxisSpacing: 9,
+              mainAxisSpacing: 9,
+              childAspectRatio: 1.15,
+            ),
+            itemBuilder: (context, index) {
+              final selected = index == _backgroundIndex;
+              return InkWell(
+                borderRadius: BorderRadius.circular(13),
+                onTap: () => setState(() => _backgroundIndex = index),
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(colors: nftBackgrounds[index]),
+                    borderRadius: BorderRadius.circular(13),
+                    border: Border.all(
+                      color: selected ? Theme.of(context).colorScheme.primary : Colors.white24,
+                      width: selected ? 3 : 1,
+                    ),
+                  ),
+                  child: selected
+                      ? const Icon(Icons.check_circle, color: Colors.white)
+                      : null,
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 22),
+          const Text('Узор', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: List.generate(nftPatternNames.length, (index) {
+              return ChoiceChip(
+                label: Text(nftPatternNames[index]),
+                selected: _patternIndex == index,
+                onSelected: (_) => setState(() => _patternIndex = index),
+              );
+            }),
+          ),
+          const SizedBox(height: 24),
+          FilledButton.icon(
+            onPressed: () {
+              widget.owned.backgroundIndex = _backgroundIndex;
+              widget.owned.patternIndex = _patternIndex;
+              Navigator.pop(context, true);
+            },
+            icon: const Icon(Icons.check),
+            label: const Text('Сохранить оформление'),
+          ),
+        ],
       ),
     );
   }

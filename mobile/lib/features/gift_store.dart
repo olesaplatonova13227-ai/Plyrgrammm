@@ -117,8 +117,9 @@ class _GiftsPageState extends State<GiftsPage>
       if (serverItems.isNotEmpty) {
         serial = serverItems.map((item) => item.number).reduce((a, b) => a > b ? a : b);
       }
-      _featuredCollectibleId = featuredData?['featured'] is Map
-          ? (featuredData!['featured'] as Map)['id']?.toString()
+      final featuredRow = featuredData?['featured'];
+      _featuredCollectibleId = featuredRow is Map
+          ? featuredRow['id']?.toString()
           : null;
       marketplaceListings = (marketData?['listings'] as List<dynamic>? ?? const [])
           .map((row) => Map<String, dynamic>.from(row as Map)).toList();
@@ -962,7 +963,7 @@ class _GiftsPageState extends State<GiftsPage>
                     OutlinedButton.icon(
                       onPressed: () {
                         Navigator.pop(sheetContext);
-                        _cancelMarketplaceListing(activeListing!);
+                        _cancelMarketplaceListing(activeListing);
                       },
                       icon: const Icon(Icons.remove_shopping_cart_outlined),
                       label: const Text('Снять с продажи'),
@@ -1139,7 +1140,7 @@ class _GiftsPageState extends State<GiftsPage>
             selectable.sort((a, b) => b.receivedAt.compareTo(a.receivedAt));
           }
           final lowestRarity = selected.isEmpty
-              ? GiftRarity.common
+              ? GiftRarity.common.index
               : selected.map((item) => item.gift.rarity.index)
                   .reduce((a, b) => a < b ? a : b);
           final canCraft = selected.isNotEmpty &&
@@ -1330,7 +1331,7 @@ class _GiftsPageState extends State<GiftsPage>
 
     if (_usingServerInventory) {
       final ids = selected.map((item) => item.serverId).toList();
-      if (ids.any((id) => id == null || id!.isEmpty)) {
+      if (ids.any((id) => id == null || id.isEmpty)) {
         _toast('Не удалось определить ID одного из серверных подарков');
         return;
       }

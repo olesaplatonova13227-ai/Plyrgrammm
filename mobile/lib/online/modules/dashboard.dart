@@ -66,11 +66,11 @@ class _OnlineDashboardState extends State<_OnlineDashboard> with WidgetsBindingO
   }
 
   Future<void> _uploadProfileAvatar() async {
-    final result = await FilePicker.platform.pickFiles(
+    final files = await FilePicker.pickFiles(
       type: FileType.image, allowMultiple: false, withData: true,
     );
-    if (result == null || result.files.isEmpty) return;
-    final file = result.files.single;
+    if (files.isEmpty) return;
+    final file = files.single;
     final bytes = file.bytes;
     if (bytes == null || bytes.isEmpty) { _snack('Не удалось прочитать изображение'); return; }
     if (bytes.length > 5 * 1024 * 1024) { _snack('Максимальный размер аватара — 5 МБ'); return; }
@@ -325,6 +325,7 @@ class _OnlineDashboardState extends State<_OnlineDashboard> with WidgetsBindingO
   }
 
 
+  // ignore: unused_element
   Future<void> _showStoryViewers(String storyId) async {
     try {
       final data = await PlyrgramApi.request('/stories/$storyId/views');
@@ -745,11 +746,13 @@ class _OnlineDashboardState extends State<_OnlineDashboard> with WidgetsBindingO
 
 
 
+  // ignore: unused_element
   Future<void> _openMarketplace() async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => const MarketplacePage()));
     _refresh();
   }
 
+  // ignore: unused_element
   Future<void> _openSavedMessages() async {
     try {
       final result = await PlyrgramApi.request('/chats/saved', method: 'POST');

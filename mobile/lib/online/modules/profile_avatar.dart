@@ -42,11 +42,18 @@ class _ProfileAvatarState extends State<ProfileAvatar> {
     final cached = _memoryCache[key];
     _avatarFuture = cached != null
         ? Future<Uint8List?>.value(cached)
-        : PlyrgramApi.downloadProfileAvatar(widget.username).then((bytes) {
-            if (_memoryCache.length >= 128) _memoryCache.remove(_memoryCache.keys.first);
-            _memoryCache[key] = bytes;
-            return bytes;
-          }).catchError((_) => null);
+        : _loadAvatar(key);
+  }
+
+  Future<Uint8List?> _loadAvatar(String key) async {
+    try {
+      final bytes = await PlyrgramApi.downloadProfileAvatar(widget.username);
+      if (_memoryCache.length >= 128) _memoryCache.remove(_memoryCache.keys.first);
+      _memoryCache[key] = bytes;
+      return bytes;
+    } catch (_) {
+      return null;
+    }
   }
 
   ImageProvider? _builtInAvatar() {

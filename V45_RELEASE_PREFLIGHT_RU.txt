@@ -1,0 +1,16 @@
+PlyrGram 1.0.0 v45 — локальная подготовка исправлений
+
+Изменены: mobile/pubspec.yaml, mobile/lib/main.dart, mobile/lib/features/gift_store.dart,
+mobile/lib/features/gift_widgets.dart, mobile/lib/features/settings.dart,
+mobile/lib/features/stories.dart, mobile/lib/online/modules/dashboard.dart,
+mobile/lib/online/modules/profile_avatar.dart, mobile/lib/online/modules/chat_page.dart.
+
+
+Причина последних CI ошибок:
+- file_picker 13.6.3 использует статический FilePicker.pickFiles(), результат — список PlatformFile;
+- исходный код содержал несколько старых вызовов FilePicker.platform и обращался к полю .files;
+- импорт main.dart скрывал OnlineChatPage от ContactsPage;
+- ряд экранов, на которые ссылался UI настроек/подарков, отсутствовал в исходниках;
+- flutter create генерировал тестовый шаблон widget_test.dart, не соответствующий приложению.
+
+Статус: подготовлен патч v45. Dart/Flutter SDK отсутствует в текущей рабочей среде, поэтому анализатор, widget-тесты и APK не запускались локально. Их должен подтвердить GitHub Actions после загрузки патча.

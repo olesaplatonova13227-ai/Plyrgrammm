@@ -90,14 +90,14 @@ class _StoriesStripState extends State<StoriesStrip> {
     }
 
     try {
-      final picked = await FilePicker.platform.pickFiles(
+      final pickedFiles = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['png', 'jpg', 'jpeg', 'webp', 'mp4'],
         withData: true,
         allowMultiple: false,
       );
-      if (picked == null || picked.files.isEmpty) return;
-      final file = picked.files.single;
+      if (pickedFiles.isEmpty) return;
+      final file = pickedFiles.single;
       final bytes = file.bytes;
       if (bytes == null || bytes.isEmpty) throw Exception('Не удалось прочитать выбранный файл');
       final isVideo = file.extension?.toLowerCase() == 'mp4';

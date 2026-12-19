@@ -554,3 +554,117 @@ class _PrivacyPageState extends State<PrivacyPage> {
     );
   }
 }
+
+
+enum FeatureSection { premium, stickers, giveaways, wallet }
+
+class _FeatureShortcut extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  const _FeatureShortcut({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: panel,
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        leading: CircleAvatar(
+          backgroundColor: violet.withValues(alpha: .12),
+          child: Icon(icon, color: violet),
+        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.chevron_right, color: muted),
+        onTap: onTap,
+      ),
+    );
+  }
+}
+
+class FeatureHubPage extends StatelessWidget {
+  final FeatureSection section;
+
+  const FeatureHubPage({super.key, required this.section});
+
+  @override
+  Widget build(BuildContext context) {
+    final (title, description, icon) = switch (section) {
+      FeatureSection.premium => (
+          'PlyrGram Premium',
+          'Раздел оформления и дополнительных возможностей. Платная подписка в этой сборке не подключена.',
+          Icons.workspace_premium_rounded,
+        ),
+      FeatureSection.stickers => (
+          'Стикеры и реакции',
+          'Встроенные наборы стикеров и графические ресурсы PlyrGram.',
+          Icons.emoji_emotions_outlined,
+        ),
+      FeatureSection.giveaways => (
+          'События с подарками',
+          'Информационный раздел. Реальные розыгрыши, ставки и оплата здесь не проводятся.',
+          Icons.celebration_outlined,
+        ),
+      FeatureSection.wallet => (
+          'Plyr Stars',
+          'Тестовые баллы приложения. Они не являются деньгами или криптовалютой.',
+          Icons.stars_rounded,
+        ),
+    };
+
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          CircleAvatar(
+            radius: 34,
+            backgroundColor: violet.withValues(alpha: .12),
+            child: Icon(icon, color: violet, size: 34),
+          ),
+          const SizedBox(height: 18),
+          Text(description, textAlign: TextAlign.center,
+            style: const TextStyle(color: muted, height: 1.45)),
+          if (section == FeatureSection.wallet) ...[
+            const SizedBox(height: 20),
+            Card(
+              color: panel,
+              child: ListTile(
+                leading: const Icon(Icons.star_rounded, color: Color(0xFFFFC857)),
+                title: Text('${PlyrGramDemoWallet.stars} тестовых Stars',
+                  style: const TextStyle(fontWeight: FontWeight.w800)),
+                subtitle: const Text('Локальный демонстрационный баланс'),
+              ),
+            ),
+          ],
+          if (section == FeatureSection.stickers) ...[
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              onPressed: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => const AssetLibraryPage())),
+              icon: const Icon(Icons.collections_outlined),
+              label: const Text('Открыть библиотеку ресурсов'),
+            ),
+          ],
+          if (section == FeatureSection.wallet) ...[
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              onPressed: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => const GiftsPage())),
+              icon: const Icon(Icons.card_giftcard),
+              label: const Text('Открыть подарки'),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

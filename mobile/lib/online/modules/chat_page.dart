@@ -442,6 +442,7 @@ class _OnlineChatPageState extends State<OnlineChatPage> with WidgetsBindingObse
   }
 
 
+  // ignore: unused_element
   Future<void> _reportPeer() async {
     final username = widget.peerUsername;
     if (username == null || username.isEmpty) { _notice('Нельзя пожаловаться на этот чат'); return; }
@@ -1555,7 +1556,7 @@ class _OnlineChatPageState extends State<OnlineChatPage> with WidgetsBindingObse
       final members = (data['members'] as List).cast<Map<String, dynamic>>()
         .where((m) => m['username'] != signedInUsername).toList();
       if (!mounted || members.isEmpty) return null;
-      return showModalBottomSheet<String>(context: context, backgroundColor: _onlinePanel,
+      return await showModalBottomSheet<String>(context: context, backgroundColor: _onlinePanel,
         builder: (c) => SafeArea(child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Padding(padding: EdgeInsets.all(14), child: Text('Кому отправить подарок?', style: TextStyle(fontWeight: FontWeight.w800))),
           ...members.map((m) => ListTile(leading: const CircleAvatar(child: Icon(Icons.person)),
