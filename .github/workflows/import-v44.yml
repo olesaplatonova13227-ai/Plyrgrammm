@@ -1,5 +1,5 @@
 
-name: Import PlyrGram v45 archive
+name: Import PlyrGram v46 archive
 
 on:
   workflow_dispatch:
@@ -15,36 +15,39 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract PlyrGram v45
+      - name: Extract PlyrGram v46
         shell: bash
         run: |
           set -euo pipefail
 
-          ARCHIVE="PlyrGram_1_0_0_v45_ci_fixes.zip"
+          ARCHIVE="PlyrGram_1_0_0_v46_file_picker_fix.zip"
 
           test -s "$ARCHIVE"
+          mkdir -p /tmp/plyrgram-v46
+          unzip -q "$ARCHIVE" -d /tmp/plyrgram-v46
 
-          mkdir -p /tmp/plyrgram-v45
-
-          unzip -q "$ARCHIVE" -d /tmp/plyrgram-v45
-
-          SOURCE="/tmp/plyrgram-v45/PlyrGram_1_0_0"
+          SOURCE="/tmp/plyrgram-v46/PlyrGram_1_0_0"
 
           test -d "$SOURCE"
-          test -d "$SOURCE/backend"
-          test -d "$SOURCE/mobile"
-          test -d "$SOURCE/scripts"
+          test -f "$SOURCE/mobile/lib/features/stories.dart"
+          test -f "$SOURCE/mobile/lib/online/modules/dashboard.dart"
 
-          rsync -a \
-            --exclude='/.github/workflows/' \
-            "$SOURCE/" ./
+          rsync -a --exclude='/.github/workflows/' "$SOURCE/" ./
+          rm -f "$ARCHIVE"
 
-      - name: Verify project
+      - name: Verify imported project
         run: |
+          set -euo pipefail
+
           test -f mobile/pubspec.yaml
-          test -f scripts/prepare_android.py
-          test -f scripts/validate_assets.py
-          echo "PlyrGram v45 source verified."
+          test -f mobile/lib/features/stories.dart
+          test -f mobile/lib/online/modules/dashboard.dart
+
+          ! grep -nE 'withData:|allowMultiple:|file\.bytes' \
+            mobile/lib/features/stories.dart \
+            mobile/lib/online/modules/dashboard.dart
+
+          echo "PlyrGram v46 source verified."
 
       - name: Commit imported source
         run: |
@@ -54,9 +57,9 @@ jobs:
           git add -A
 
           if git diff --cached --quiet; then
-            echo "No changes to import."
+            echo "No source changes to import."
             exit 0
           fi
 
-          git commit -m "Import PlyrGram 1.0.0 v45"
+          git commit -m "Import PlyrGram 1.0.0 v46 file picker fixes"
           git push
